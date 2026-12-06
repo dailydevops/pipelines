@@ -26,6 +26,7 @@ This repository contains reusable GitHub Actions workflow templates for .NET app
   - [step-dotnet-draft-release.yml](#step-dotnet-draft-releaseyml)
   - [step-dotnet-publish-nuget.yml](#step-dotnet-publish-nugetyml)
   - [step-dependabot-merge.yml](#step-dependabot-mergeyml)
+  - [step-scorecard.yml](#step-scorecardyml)
 - [Common Usage Examples](#common-usage-examples)
 - [Additional Documentation](#additional-documentation)
 - [Contributing](#contributing)
@@ -620,6 +621,47 @@ jobs:
 
 - Only runs on pull requests from `dependabot[bot]`
 - All required status checks must pass before merge
+
+---
+
+### `step-scorecard.yml`
+
+Runs [OpenSSF Scorecard](https://github.com/ossf/scorecard) and uploads the SARIF result as an artifact.
+
+**Usage:**
+
+```yaml
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  push:
+    branches: [main]
+  branch_protection_rule:
+
+permissions: read-all
+
+jobs:
+  scorecard:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: dailydevops/pipelines/.github/workflows/step-scorecard.yml@main
+    secrets: inherit
+```
+
+**Parameters:**
+
+- `publishResults` (boolean, default `true`): Publish results to the OpenSSF API (public repositories only, enables the badge). Set to `false` for private repositories.
+
+**Secrets:**
+
+- `SCORECARD_TOKEN` (optional): PAT with repo read and admin:repo_hook read for a complete Branch-Protection check. Falls back to `github.token`.
+
+**Requirements:**
+
+- The calling job must grant `id-token: write` when `publishResults` is `true`
+- Publishing only works for runs on the default branch
 
 ---
 

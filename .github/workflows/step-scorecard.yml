@@ -1,0 +1,47 @@
+on:
+  workflow_call:
+    inputs:
+      publishResults:
+        description: 'Publish results to the OpenSSF API (public repositories only, enables the badge).'
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      SCORECARD_TOKEN:
+        description: 'Optional PAT (repo read + admin:repo_hook read) for the Branch-Protection check. Falls back to github.token.'
+        required: false
+
+# Caller must grant `id-token: write` when publishResults is true.
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    name: OpenSSF Scorecard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run OpenSSF Scorecard
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          repo_token: ${{ secrets.SCORECARD_TOKEN || github.token }}
+          publish_results: ${{ inputs.publishResults }}
+
+      - name: Upload Scorecard results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: scorecard-results
+          path: results.sarif
+          if-no-files-found: ignore
+          retention-days: 14
