@@ -539,7 +539,10 @@ jobs:
 | Parameter          | Description                      | Required | Default         |
 | ------------------ | -------------------------------- | -------- | --------------- |
 | `solution-version` | Version from step-dotnet-version | ✅       |                 |
+| `commitish`        | Commit to tag                    | ❌       | branch head     |
 | `runs-on`          | Runner label                     | ❌       | `ubuntu-latest` |
+
+**Releasing already built packages:** if the release follows a separate CI run (`workflow_run`), do not recalculate the version, because tags and `main` may have moved in the meantime. Pass the `version` output of the `nuget-publish` action as `solution-version` and `github.event.workflow_run.head_sha` as `commitish`.
 
 **Secrets:**
 

@@ -20,6 +20,11 @@ inputs:
     required: false
     default: "release-packages-*"
 
+outputs:
+  version:
+    description: "Version of the published packages, empty if they do not share one. Use it for the release instead of recalculating it."
+    value: ${{ steps.version.outputs.version }}
+
 runs:
   using: composite
   steps:
@@ -31,6 +36,17 @@ runs:
         path: packages
         pattern: ${{ inputs.artifact-pattern }}
         run-id: ${{ inputs.run-id }}
+
+    - name: Read package version
+      id: version
+      shell: bash
+      run: |
+        versions=$(find packages -name '*.nupkg' -exec unzip -p {} '*.nuspec' \; | sed -n 's:.*<version>\([^<+]*\).*</version>.*:\1:p' | sort -u)
+        if [ "$(echo "$versions" | grep -c .)" = "1" ]; then
+          echo "version=$versions" >> "$GITHUB_OUTPUT"
+        else
+          echo "::warning::Packages do not share a single version: $(echo $versions)"
+        fi
 
     - name: NuGet login (Trusted Publishing)
       id: login
