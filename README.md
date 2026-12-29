@@ -817,8 +817,18 @@ When contributing:
 3. Follow conventional commit standards
 4. Test your changes in a real project before submitting
 
+## Further reading
+
+- [Migrating 35 Repositories to NuGet Trusted Publishing](https://daily-devops.net/posts/nuget-trusted-publishing-migration/): how these workflows publish without API keys
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 Copyright (c) 2023-2025 Daily DevOps & .NET
+
+---
+
+> [!NOTE]
+> **Made with ❤️ by the NetEvolve Team**
+> Visit us at [https://daily-devops.net](https://daily-devops.net) for more information about our services and solutions.
