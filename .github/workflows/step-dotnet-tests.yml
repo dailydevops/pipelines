@@ -9,6 +9,14 @@ on:
         required: false
         type: boolean
         default: false
+      disableCoverageSummary:
+        required: false
+        type: boolean
+        default: false
+      disableTUnitSummary:
+        required: false
+        type: boolean
+        default: true
       dotnet-logging:
         required: false
         type: string
@@ -153,10 +161,13 @@ jobs:
         PRE_TEST_COMMAND: ${{ inputs.pre-test-command }}
       run: bash -c "$PRE_TEST_COMMAND"
 
+    - name: Disable TUnit GitHub summary
+      if: ${{ inputs.disableTUnitSummary }}
+      shell: bash
+      run: echo "TUNIT_DISABLE_GITHUB_REPORTER=true" >> "$GITHUB_ENV"
+
     - name: Test
       id: test
-      env:
-        TUNIT_DISABLE_GITHUB_REPORTER: true
       run: |
         dotnet test  --solution ${{ inputs.solution }}  -c Release  -v ${{ inputs.dotnet-logging || 'minimal' }}  --no-build --no-restore /p:Version=${{ inputs.solution-version }} --results-directory ./TestResults --ignore-exit-code 8 ${{ inputs.test-filter != '' && format('--treenode-filter "{0}"', inputs.test-filter) || ''}} --no-progress -- --coverage --coverage-output-format cobertura
 
@@ -169,7 +180,7 @@ jobs:
 
     - name: Upload coverage into summary
       # Only on non windows runners
-      if: ${{ runner.os != 'Windows' }}
+      if: ${{ !inputs.disableCoverageSummary && runner.os != 'Windows' }}
       run: |
         cat $GITHUB_WORKSPACE/coveragereports/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
 

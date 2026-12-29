@@ -9,6 +9,14 @@ on:
         required: false
         type: boolean
         default: false
+      disableCoverageSummary:
+        required: false
+        type: boolean
+        default: false
+      disableTUnitSummary:
+        required: false
+        type: boolean
+        default: true
       disableDependaMerge:
         required: false
         type: boolean
@@ -111,6 +119,8 @@ jobs:
       clear-dev-certs: ${{ inputs.clearDevCerts || false }}
       pre-test-command: ${{ inputs.preTestCommand || '' }}
       disableCoverageUpload: ${{ inputs.disableCoverageUpload || false }}
+      disableCoverageSummary: ${{ inputs.disableCoverageSummary }}
+      disableTUnitSummary: ${{ inputs.disableTUnitSummary }}
       dotnet-logging: ${{ inputs.dotnetLogging || 'minimal' }}
       dotnet-version: ${{ inputs.dotnetVersion || '10.x' }}
       enableCleanUpDockerDocker: ${{ inputs.enableCleanUpDockerDocker || false }}
