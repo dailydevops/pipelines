@@ -116,6 +116,7 @@ jobs:
 | `solution`                  | Path to the solution or project file      | ✅       |                 |
 | `disableCodeFormat`         | Skip code formatting checks               | ❌       | `false`         |
 | `disableCoverageUpload`     | Skip uploading coverage reports           | ❌       | `false`         |
+| `disableTUnitSummary`       | Hide the TUnit job summary                | ❌       | `false`         |
 | `disableDependaMerge`       | Disable automatic Dependabot merge        | ❌       | `false`         |
 | `dotnetLogging`             | Verbosity level for dotnet commands       | ❌       | `minimal`       |
 | `dotnetVersion`             | .NET SDK version(s) to install            | ❌       | `10.x\n11.x`    |
@@ -508,6 +509,8 @@ jobs:
 | `enableSonarQube`           | Enable SonarQube analysis        | ❌       | `false`         |
 | `enableCleanUpDockerDocker` | Free disk space                  | ❌       | `false`         |
 | `disableCoverageUpload`     | Skip coverage artifacts          | ❌       | `false`         |
+| `disableCoverageSummary`    | Hide the coverage job summary    | ❌       | `false`         |
+| `disableTUnitSummary`       | Hide the TUnit job summary       | ❌       | `true`          |
 | `dotnet-logging`            | Verbosity level                  | ❌       | `quiet`         |
 | `dotnet-version`            | .NET SDK version                 | ❌       | `10.x`          |
 | `runs-on`                   | Runner label                     | ❌       | `ubuntu-latest` |

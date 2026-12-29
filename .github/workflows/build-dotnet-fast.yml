@@ -9,6 +9,10 @@ on:
         required: false
         type: boolean
         default: false
+      disableTUnitSummary:
+        required: false
+        type: boolean
+        default: false
       disableDependaMerge:
         required: false
         type: boolean
@@ -100,6 +104,11 @@ jobs:
 
       - name: Build solution
         run: dotnet build ${{ inputs.solution }} -v ${{ inputs.dotnetLogging || 'minimal' }} -c Release --no-restore /p:GeneratePackageOnBuild=false /p:Version=${{ needs.version.outputs.solution-version }}
+
+      - name: Disable TUnit GitHub summary
+        if: ${{ inputs.disableTUnitSummary }}
+        shell: bash
+        run: echo "TUNIT_DISABLE_GITHUB_REPORTER=true" >> "$GITHUB_ENV"
 
       - name: Test
         run: |
