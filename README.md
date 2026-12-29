@@ -20,6 +20,7 @@ This repository contains reusable GitHub Actions workflow templates for .NET app
   - [step-node-commitlint.yml](#step-node-commitlintyml)
   - [step-dotnet-version.yml](#step-dotnet-versionyml)
   - [step-dotnet-format.yml](#step-dotnet-formatyml)
+  - [step-dotnet-analyze.yml](#step-dotnet-analyzeyml)
   - [step-dotnet-prebuild.yml](#step-dotnet-prebuildyml)
   - [step-dotnet-build.yml](#step-dotnet-buildyml)
   - [step-dotnet-tests.yml](#step-dotnet-testsyml)
@@ -171,6 +172,7 @@ A comprehensive CI pipeline that runs tests across multiple operating systems (W
 - Multi-OS testing (Windows, Linux, macOS)
 - Configurable fail-fast behavior
 - OS-specific test exclusions
+- Analyzers run in their own job, in parallel to the prebuild; the final build waits for it
 - Build-once/reuse: solution builds once on Linux and Linux test jobs reuse the binaries instead of rebuilding (Windows/macOS still build locally); the prebuilt artifact is cleaned up after tests finish
 
 **Usage:**
@@ -374,9 +376,21 @@ jobs:
 
 ---
 
+### `step-dotnet-analyze.yml`
+
+Builds the solution with all analyzers enabled and fails on analyzer errors. It uploads nothing. Used internally by `build-dotnet-matrix.yml` and the dynamic matrix workflow, in parallel to `step-dotnet-prebuild.yml`, which builds without analyzers.
+
+**Parameters:** same as [`step-dotnet-prebuild.yml`](#step-dotnet-prebuildyml).
+
+**Secrets:**
+
+- `FETCH_TOKEN` (optional): GitHub token for private repository access
+
+---
+
 ### `step-dotnet-prebuild.yml`
 
-Builds the solution once (same flags as `step-dotnet-tests.yml`) and uploads `bin`/`obj` as a compressed artifact, so downstream test jobs can reuse the binaries instead of rebuilding. Used internally by `build-dotnet-matrix.yml` and the dynamic matrix workflow to skip redundant Linux builds.
+Builds the solution once, without analyzers and packages, and uploads `bin`/`obj` as a compressed artifact, so downstream test jobs can reuse the binaries instead of rebuilding. Used internally by `build-dotnet-matrix.yml` and the dynamic matrix workflow to skip redundant Linux builds.
 
 **Usage:**
 
