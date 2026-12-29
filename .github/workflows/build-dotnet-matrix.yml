@@ -78,6 +78,10 @@ on:
         required: false
         type: boolean
         default: false
+      testTimeoutMinutes:
+        required: false
+        type: number
+        default: 30
       preTestCommand:
         required: false
         type: string
@@ -178,6 +182,7 @@ jobs:
     with:
       clear-dev-certs: ${{ inputs.clearDevCerts || false }}
       pre-test-command: ${{ inputs.preTestCommand || '' }}
+      test-timeout-minutes: ${{ inputs.testTimeoutMinutes }}
       disableCoverageUpload: ${{ inputs.disableCoverageUpload || false }}
       disableCoverageSummary: ${{ inputs.disableCoverageSummary }}
       disableTUnitSummary: ${{ inputs.disableTUnitSummary }}

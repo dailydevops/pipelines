@@ -51,6 +51,10 @@ on:
         required: false
         type: boolean
         default: false
+      test-timeout-minutes:
+        required: false
+        type: number
+        default: 30
       pre-test-command:
         required: false
         type: string
@@ -65,6 +69,8 @@ permissions:
 jobs:
   testing:
     name: Testing .NET solution
+    # Fallback for a frozen runner, the test step has its own limit.
+    timeout-minutes: 90
     runs-on: ${{ inputs.runs-on || 'ubuntu-latest' }}
     env:
       codecov_token: ${{ secrets.CODECOV_TOKEN }}
@@ -166,8 +172,11 @@ jobs:
       shell: bash
       run: echo "TUNIT_DISABLE_GITHUB_REPORTER=true" >> "$GITHUB_ENV"
 
+    # A hanging test process would otherwise block the runner for up to 6 hours. The '--timeout' option
+    # of the test platform is no alternative, it does not end a process that hangs in a fixture.
     - name: Test
       id: test
+      timeout-minutes: ${{ inputs.test-timeout-minutes }}
       run: |
         dotnet test  --solution ${{ inputs.solution }}  -c Release  -v ${{ inputs.dotnet-logging || 'minimal' }}  --no-build --no-restore /p:Version=${{ inputs.solution-version }} --results-directory ./TestResults --ignore-exit-code 8 ${{ inputs.test-filter != '' && format('--treenode-filter "{0}"', inputs.test-filter) || ''}} --no-progress -- --coverage --coverage-output-format cobertura
 
