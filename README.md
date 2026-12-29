@@ -20,6 +20,7 @@ This repository contains reusable GitHub Actions workflow templates for .NET app
   - [step-node-commitlint.yml](#step-node-commitlintyml)
   - [step-dotnet-version.yml](#step-dotnet-versionyml)
   - [step-dotnet-format.yml](#step-dotnet-formatyml)
+  - [step-dotnet-analyze.yml](#step-dotnet-analyzeyml)
   - [step-dotnet-prebuild.yml](#step-dotnet-prebuildyml)
   - [step-dotnet-build.yml](#step-dotnet-buildyml)
   - [step-dotnet-tests.yml](#step-dotnet-testsyml)
@@ -136,6 +137,7 @@ A comprehensive CI pipeline that runs on a single OS with separate stages for fo
 - Commit linting
 - Code formatting validation
 - Version detection using GitVersion
+- Code analysis in its own job, in parallel to the tests; the final build waits for it
 - Testing with coverage reports
 - Build with artifact publishing
 - Automatic Dependabot PR merging
@@ -374,9 +376,21 @@ jobs:
 
 ---
 
+### `step-dotnet-analyze.yml`
+
+Builds the solution with all analyzers enabled and fails on analyzer errors. It uploads nothing. Used internally by `build-dotnet-single.yml`, `build-dotnet-matrix.yml` and the dynamic matrix workflow, in parallel to the prebuild and the tests, which build without analyzers. Workflows that call `step-dotnet-tests.yml` directly need to add this step themselves.
+
+**Parameters:** same as [`step-dotnet-prebuild.yml`](#step-dotnet-prebuildyml).
+
+**Secrets:**
+
+- `FETCH_TOKEN` (optional): GitHub token for private repository access
+
+---
+
 ### `step-dotnet-prebuild.yml`
 
-Builds the solution once (same flags as `step-dotnet-tests.yml`) and uploads `bin`/`obj` as a compressed artifact, so downstream test jobs can reuse the binaries instead of rebuilding. Used internally by `build-dotnet-matrix.yml` and the dynamic matrix workflow to skip redundant Linux builds.
+Builds the solution once, without analyzers and packages, and uploads `bin`/`obj` as a compressed artifact, so downstream test jobs can reuse the binaries instead of rebuilding. Used internally by `build-dotnet-matrix.yml` and the dynamic matrix workflow to skip redundant Linux builds.
 
 **Usage:**
 

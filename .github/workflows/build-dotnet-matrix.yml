@@ -119,6 +119,20 @@ jobs:
       runs-on: ${{ inputs.runsOnBuild || 'ubuntu-latest' }}
     secrets: inherit
 
+  analyze:
+    name: Code Analysis
+    uses: ./.github/workflows/step-dotnet-analyze.yml
+    needs:
+      - commitlinter
+      - version
+    with:
+      dotnet-logging: ${{ inputs.dotnetLogging || 'minimal' }}
+      dotnet-version: ${{ inputs.dotnetVersion || '10.x' }}
+      runs-on: ${{ inputs.runsOnBuild || 'ubuntu-latest' }}
+      solution: ${{ inputs.solution }}
+      solution-version: ${{ needs.version.outputs.solution-version }}
+    secrets: inherit
+
   prebuild:
     name: Prebuild Solution
     if: ${{ !inputs.disablePrebuild && !inputs.disableTestsOnLinux }}
@@ -173,6 +187,7 @@ jobs:
     needs:
       - tests
       - format
+      - analyze
       - version
     with:
       dotnet-logging: ${{ inputs.dotnetLogging || 'minimal' }}

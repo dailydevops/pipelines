@@ -63,11 +63,12 @@ jobs:
     - name: Restore dependencies
       run: dotnet restore ${{ inputs.solution }} -v ${{ inputs.dotnet-logging }}
 
+    # Analyzers run in step-dotnet-analyze.yml, in parallel to this job.
     # Build flags must match the build in step-dotnet-tests.yml exactly, so that
     # `dotnet test --no-build` in the test jobs runs against identical binaries
     # and the embedded source paths in the coverage reports stay unchanged.
     - name: Build
-      run: dotnet build ${{ inputs.solution }} -c Release -v ${{ inputs.dotnet-logging || 'minimal' }} --no-restore /p:GeneratePackageOnBuild=false /p:Version=${{ inputs.solution-version }}
+      run: dotnet build ${{ inputs.solution }} -c Release -v ${{ inputs.dotnet-logging || 'minimal' }} --no-restore /p:GeneratePackageOnBuild=false /p:Version=${{ inputs.solution-version }} -p:RunAnalyzers=false -p:RunAnalyzersDuringBuild=false -p:CSharpier_Bypass=true -p:EnforceCodeStyleInBuild=false
 
     - name: Determine artifact name
       id: artifact
