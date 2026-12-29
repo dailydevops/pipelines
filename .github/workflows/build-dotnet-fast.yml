@@ -43,7 +43,7 @@ on:
         required: false
 
 concurrency:
-  group: ${{ github.workflow_ref }}@${{ github.ref }}-build-fast-${{ inputs.solution }}
+  group: ${{ github.workflow_ref }}@${{ github.ref }}-build-fast-${{ inputs.solution }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
   cancel-in-progress: true
 
 env:
