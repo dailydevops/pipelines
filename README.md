@@ -417,7 +417,7 @@ jobs:
 
 **Artifacts:**
 
-- `prebuilt-output-{hash}`: Compressed (zstd) `bin`/`obj` build output, 1-day retention; consuming jobs extract it and skip their own build step
+- `prebuilt-output-{hash}`: Compressed (zstd, `--long=31`) `bin`/`obj` build output without native libraries of other platforms, 1-day retention; consuming jobs extract it and skip their own build step
 
 ---
 

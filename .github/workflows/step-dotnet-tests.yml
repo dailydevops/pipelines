@@ -138,7 +138,7 @@ jobs:
     - name: Extract prebuilt output
       if: ${{ inputs.prebuilt-artifact != '' && runner.os == 'Linux' }}
       run: |
-        tar --zstd -xf prebuilt-output.tzst
+        tar -I 'zstd --long=31' -xf prebuilt-output.tzst
         rm prebuilt-output.tzst
 
     - name: Build
