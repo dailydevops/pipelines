@@ -141,9 +141,11 @@ jobs:
         tar --zstd -xf prebuilt-output.tzst
         rm prebuilt-output.tzst
 
+    # Analyzers run in step-dotnet-analyze.yml.
+    # Build flags must match the build in step-dotnet-prebuild.yml.
     - name: Build
       if: ${{ inputs.prebuilt-artifact == '' || runner.os != 'Linux' }}
-      run: dotnet build ${{ inputs.solution }} -c Release -v ${{ inputs.dotnet-logging || 'minimal' }} --no-restore /p:GeneratePackageOnBuild=false /p:Version=${{ inputs.solution-version }}
+      run: dotnet build ${{ inputs.solution }} -c Release -v ${{ inputs.dotnet-logging || 'minimal' }} --no-restore /p:GeneratePackageOnBuild=false /p:Version=${{ inputs.solution-version }} -p:RunAnalyzers=false -p:RunAnalyzersDuringBuild=false -p:CSharpier_Bypass=true -p:EnforceCodeStyleInBuild=false
 
     - name: Run pre-test command
       if: ${{ inputs.pre-test-command != '' }}

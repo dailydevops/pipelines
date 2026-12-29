@@ -137,6 +137,7 @@ A comprehensive CI pipeline that runs on a single OS with separate stages for fo
 - Commit linting
 - Code formatting validation
 - Version detection using GitVersion
+- Code analysis in its own job, in parallel to the tests; the final build waits for it
 - Testing with coverage reports
 - Build with artifact publishing
 - Automatic Dependabot PR merging
@@ -172,7 +173,6 @@ A comprehensive CI pipeline that runs tests across multiple operating systems (W
 - Multi-OS testing (Windows, Linux, macOS)
 - Configurable fail-fast behavior
 - OS-specific test exclusions
-- Analyzers run in their own job, in parallel to the prebuild; the final build waits for it
 - Build-once/reuse: solution builds once on Linux and Linux test jobs reuse the binaries instead of rebuilding (Windows/macOS still build locally); the prebuilt artifact is cleaned up after tests finish
 
 **Usage:**
@@ -378,7 +378,7 @@ jobs:
 
 ### `step-dotnet-analyze.yml`
 
-Builds the solution with all analyzers enabled and fails on analyzer errors. It uploads nothing. Used internally by `build-dotnet-matrix.yml` and the dynamic matrix workflow, in parallel to `step-dotnet-prebuild.yml`, which builds without analyzers.
+Builds the solution with all analyzers enabled and fails on analyzer errors. It uploads nothing. Used internally by `build-dotnet-single.yml`, `build-dotnet-matrix.yml` and the dynamic matrix workflow, in parallel to the prebuild and the tests, which build without analyzers. Workflows that call `step-dotnet-tests.yml` directly need to add this step themselves.
 
 **Parameters:** same as [`step-dotnet-prebuild.yml`](#step-dotnet-prebuildyml).
 
