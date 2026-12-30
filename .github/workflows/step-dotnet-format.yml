@@ -45,7 +45,7 @@ jobs:
 
     - name: Install CSharpier
       run: |
-        dotnet tool install --global csharpier
+        dotnet tool install --global csharpier --version 1.4.3
 
     - name: Linting solution
       run: |
