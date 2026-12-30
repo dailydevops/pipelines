@@ -42,6 +42,10 @@ on:
       solution:
         required: true
         type: string
+      codecovFlags:
+        required: false
+        type: string
+        default: ''
       clearDevCerts:
         required: false
         type: boolean
@@ -123,6 +127,7 @@ jobs:
       - version
     with:
       clear-dev-certs: ${{ inputs.clearDevCerts || false }}
+      codecovFlags: ${{ inputs.codecovFlags || '' }}
       pre-test-command: ${{ inputs.preTestCommand || '' }}
       test-timeout-minutes: ${{ inputs.testTimeoutMinutes }}
       disableCoverageUpload: ${{ inputs.disableCoverageUpload || false }}
