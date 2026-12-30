@@ -162,6 +162,7 @@ Same as `build-dotnet-fast.yml`, plus:
 | -------------------- | -------------------------------------- | -------- | ------- |
 | `testTimeoutMinutes` | Time limit of the test step in minutes | ❌       | `30`    |
 | `codecovFlags`       | Comma-separated Codecov flags for the coverage upload | ❌ | `''` |
+| `requirePackages`    | Fail the build when no NuGet packages are produced (set `false` for solutions without packable projects) | ❌ | `true` |
 
 **Secrets:**
 
@@ -464,6 +465,7 @@ jobs:
 | `disablePublish` | Skip uploading artifacts         | ❌       | `false`         |
 | `dotnet-logging` | Verbosity level                  | ❌       | `quiet`         |
 | `dotnet-version` | .NET SDK version                 | ❌       | `10.x`          |
+| `requirePackages` | Fail when no NuGet packages are produced | ❌       | `true`          |
 | `runs-on`        | Runner label                     | ❌       | `ubuntu-latest` |
 
 **Secrets:**
