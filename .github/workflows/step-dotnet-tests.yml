@@ -66,6 +66,9 @@ on:
     secrets:
       CODECOV_TOKEN:
         required: false
+      TEST_SECRETS_ENVIRONMENT:
+        description: 'Environment variables for the tests, one NAME=VALUE per line.'
+        required: false
 
 permissions:
   contents: read
@@ -179,7 +182,22 @@ jobs:
     - name: Test
       id: test
       timeout-minutes: ${{ inputs.test-timeout-minutes }}
+      shell: bash
+      env:
+        # Git Bash on Windows must not convert arguments like '/p:Version' into paths.
+        MSYS_NO_PATHCONV: 1
+        TEST_SECRETS_ENVIRONMENT: ${{ secrets.TEST_SECRETS_ENVIRONMENT }}
       run: |
+        # The variables are only visible to the tests, not to later steps.
+        while IFS= read -r line; do
+          line="${line%$'\r'}"
+          if [[ "$line" =~ ^[A-Za-z_][A-Za-z0-9_]*=.+$ ]]; then
+            echo "::add-mask::${line#*=}"
+            export "$line"
+          fi
+        done <<< "$TEST_SECRETS_ENVIRONMENT"
+        unset TEST_SECRETS_ENVIRONMENT
+
         dotnet test  --solution ${{ inputs.solution }}  -c Release  -v ${{ inputs.dotnet-logging || 'minimal' }}  --no-build --no-restore /p:Version=${{ inputs.solution-version }} --results-directory ./TestResults --ignore-exit-code 8 ${{ inputs.test-filter != '' && format('--treenode-filter "{0}"', inputs.test-filter) || ''}} --no-progress -- --coverage --coverage-output-format cobertura
 
     - name: ReportGenerator

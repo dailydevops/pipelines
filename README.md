@@ -528,6 +528,7 @@ jobs:
 
 - `FETCH_TOKEN` (optional): GitHub token for private repository access
 - `CODECOV_TOKEN` (optional): Codecov token for coverage upload
+- `TEST_SECRETS_ENVIRONMENT` (optional): Environment variables for the tests, one `NAME=VALUE` per line, for example API keys of a test account. They are only passed to the test step. With `secrets: inherit` it is enough to create the secret in the calling repository. Every branch of that repository can read the values, so do not use credentials of production accounts.
 - `SONAR_ORGANIZATION` (optional): SonarQube organization
 - `SONAR_PROJECT` (optional): SonarQube project key
 - `SONAR_TOKEN` (optional): SonarQube token
