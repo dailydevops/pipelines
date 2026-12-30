@@ -161,6 +161,7 @@ Same as `build-dotnet-fast.yml`, plus:
 | Parameter            | Description                            | Required | Default |
 | -------------------- | -------------------------------------- | -------- | ------- |
 | `testTimeoutMinutes` | Time limit of the test step in minutes | ❌       | `30`    |
+| `codecovFlags`       | Comma-separated Codecov flags for the coverage upload | ❌ | `''` |
 
 **Secrets:**
 
@@ -516,6 +517,7 @@ jobs:
 | `disableCoverageSummary`    | Hide the coverage job summary    | ❌       | `false`         |
 | `disableTUnitSummary`       | Hide the TUnit job summary       | ❌       | `true`          |
 | `test-timeout-minutes`      | Time limit of the test step      | ❌       | `30`            |
+| `codecovFlags`              | Comma-separated Codecov flags    | ❌       | `''`            |
 | `dotnet-logging`            | Verbosity level                  | ❌       | `quiet`         |
 | `dotnet-version`            | .NET SDK version                 | ❌       | `10.x`          |
 | `runs-on`                   | Runner label                     | ❌       | `ubuntu-latest` |

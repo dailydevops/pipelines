@@ -47,6 +47,10 @@ on:
         required: false
         type: string
         default: ''
+      codecovFlags:
+        required: false
+        type: string
+        default: ''
       clear-dev-certs:
         required: false
         type: boolean
@@ -198,6 +202,7 @@ jobs:
         token: ${{ env.codecov_token }}
         fail_ci_if_error: true
         files: ${{ github.workspace }}/coveragereports/Cobertura.xml
+        flags: ${{ inputs.codecovFlags }}
 
     - name: Upload Coverage Reports
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
